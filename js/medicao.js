@@ -14,6 +14,10 @@ const FUNIL = {
   partida_concluida: 'confia-termina',
   partida_abandonada: 'confia-abandona',
   resultado_compartilhado: 'confia-compartilha',
+  // desafio por link: é este funil que diz se o convite traz gente nova para o jogo
+  desafio_recebido: 'confia-desafio-recebido',
+  desafio_aceito: 'confia-desafio-aceito',
+  desafio_enviado: 'confia-convida',
 };
 
 window.addEventListener('confia:evento', (e) => {

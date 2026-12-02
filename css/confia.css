@@ -237,3 +237,25 @@ dialog::backdrop{background:rgba(28,26,23,.6)}
 
 @media (min-width:640px){.alternativas{gap:10px}.alt{min-height:64px}main{gap:16px}}
 @media (max-width:340px){.alternativas{grid-template-columns:1fr}.fichas{gap:8px}.ficha{width:56px;height:56px}}
+
+/* ---------- desafio por link ---------- */
+/* A tela de convite reaproveita a carta do fim: é a mesma peça visual, outro momento. */
+.convite{display:grid;gap:12px;padding-block:12px 20px}
+.convite .painel{padding:16px;display:grid;gap:10px}
+.convite h1{margin:0}
+
+.desafiar,.comparativo{padding:14px;display:grid;gap:10px}
+.desafiar h2,.comparativo h2{margin:0;font-size:17px}
+.desafiar p,.comparativo p{margin:0}
+.campo-apelido{display:grid;gap:5px;font-size:14px;font-weight:600;color:var(--mt-tinta-2)}
+.campo-apelido input{font:inherit;font-weight:500;font-size:16px;padding:10px 12px;border:var(--traco);border-radius:10px;background:var(--papel-claro);color:inherit}
+.campo-apelido input:focus-visible{outline:3px solid var(--lilas);outline-offset:2px}
+
+.veredito{font-weight:700}
+.tabela-comparativo{width:100%;border-collapse:collapse;font-size:14px}
+.tabela-comparativo th,.tabela-comparativo td{padding:7px 6px;text-align:left;border-bottom:1px solid var(--mt-linha-fraca,rgba(0,0,0,.14));vertical-align:top}
+.tabela-comparativo thead th{font-size:13px;color:var(--mt-tinta-2);border-bottom:var(--traco)}
+.tabela-comparativo thead th b{display:block;font-size:19px;color:var(--mt-tinta)}
+.tabela-comparativo tbody th{width:1.6em;color:var(--mt-tinta-2);font-weight:700}
+.tabela-comparativo tr:last-child td,.tabela-comparativo tr:last-child th{border-bottom:0}
+.aviso-troca{font-size:14px;font-weight:600;color:var(--mt-tinta-2)}

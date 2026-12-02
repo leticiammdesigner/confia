@@ -54,14 +54,18 @@ function exigir(cond, msg) { if (!cond) throw new ErroDeTransicao(msg); }
  */
 
 /** @returns {Partida} */
-export function criarPartida({ mode, perguntas, gameId, agora = new Date(), desafioId = null, desafioVersao = null }) {
+export function criarPartida({ mode, perguntas, gameId, agora = new Date(), desafioId = null, desafioVersao = null, convite = null }) {
   exigir(mode in RODADAS, 'modo inválido: ' + mode);
   exigir(Array.isArray(perguntas) && perguntas.length === RODADAS[mode], `o modo ${mode} precisa de ${RODADAS[mode]} perguntas`);
   exigir(new Set(perguntas).size === perguntas.length, 'perguntas repetidas na partida');
   exigir(mode !== 'diario' || (desafioId && desafioVersao != null), 'desafio diário precisa de id e versão');
   return {
     versao: VERSAO_ESTADO, mode, gameId: gameId || `${mode}-${agora.getTime().toString(36)}`, perguntas: perguntas.slice(),
-    desafioId, desafioVersao, roundIndex: 0, phase: 'aposta', balance: SALDO_INICIAL,
+    desafioId, desafioVersao,
+    // Convite recebido por link (motor/desafio.js). O motor não usa para nada: ele viaja junto no
+    // estado só para a partida sobreviver a recarregar a página e a comparação do fim existir.
+    convite,
+    roundIndex: 0, phase: 'aposta', balance: SALDO_INICIAL,
     betAmount: null, betMode: null, multiplier: null, plinko: null, selectedAnswer: null,
     roundResults: [], freeRecoveryCount: 0, adRecoveryUsed: false,
     startedAt: agora.toISOString(), completedAt: null,

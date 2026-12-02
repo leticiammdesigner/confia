@@ -104,6 +104,34 @@ with sync_playwright() as p:
        all(set(d.keys()) <= {'path', 'title', 'event', 'no_session'}
            for d in pg.evaluate("() => window.__pedidos || []")))
 
+    # ---------------- o funil do desafio por link ----------------
+    # A ponte de js/medicao.js traduz nomes. Um nome trocado não quebra nada na tela e some da
+    # contagem em silêncio, então aqui o ciclo é percorrido de verdade.
+    pg.evaluate("() => { navigator.clipboard.writeText = (t) => { window.__copiado = t; return Promise.resolve(); }; }")
+    pg.evaluate("() => Object.defineProperty(navigator, 'share', { configurable: true, value: undefined })")
+    pg.fill('#apelido', 'Leticia')
+    pg.click('[data-acao=criar-desafio]')
+    pg.wait_for_timeout(400)
+    pg.click('[data-acao=convidar]')
+    pg.wait_for_timeout(400)
+    ok('mandar o convite vira evento', 'confia-convida' in nomes(pg), nomes(pg))
+
+    copiado = pg.evaluate("() => window.__copiado || ''")
+    payload = next((w.split('#d=')[1] for w in copiado.split() if '#d=' in w), '')
+    ok('o convite trouxe o link para testar quem recebe', bool(payload), copiado[:60])
+    if payload:
+        recebe = ctx.new_page()
+        recebe.goto(CASA + '/confia/#d=' + payload, wait_until='networkidle')
+        recebe.wait_for_timeout(800)
+        ok('abrir um desafio recebido vira evento', 'confia-desafio-recebido' in nomes(recebe), nomes(recebe))
+        recebe.click('[data-acao=aceitar-desafio]')
+        recebe.wait_for_timeout(700)
+        ok('aceitar o desafio vira evento, separado de começar sozinho',
+           'confia-desafio-aceito' in nomes(recebe) and 'confia-inicia' not in nomes(recebe), nomes(recebe))
+        ok('nenhum evento do desafio leva apelido ou pontuação',
+           all(set(d.keys()) <= {'path', 'title', 'event', 'no_session'}
+               for d in recebe.evaluate("() => window.__pedidos || []")))
+
     # ---------------- em prévia: não conta ----------------
     ctx2 = b.new_context(viewport={'width': 1200, 'height': 900})
     rede2 = []
